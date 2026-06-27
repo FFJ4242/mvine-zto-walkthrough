@@ -7,10 +7,12 @@
   --border: rgba(0,0,0,.1);
   --border-strong: rgba(0,0,0,.2);
 
+  --c-radio: #6b7280; /* slate grey — pre-secured radio */
   --c-zta: #d97757; /* terracotta — attestation */
   --c-ztb: #2f7d6b; /* deep green — bootstrap */
   --c-ztc: #2c5fa8; /* deep blue — comms */
   --c-ztd: #8a4fbf; /* purple — MoT */
+  --c-radio-bg: rgba(107,114,128,.08);
 
   --c-zta-bg: rgba(217,119,87,.08);
   --c-ztb-bg: rgba(47,125,107,.08);
@@ -284,6 +286,7 @@ body {
 
 /* zone fills for overview */
 .zone { fill: white; stroke: var(--border-strong); stroke-width: 1; }
+.zone-radio { fill: var(--c-radio-bg); }
 .zone-zta { fill: var(--c-zta-bg); }
 .zone-ztb { fill: var(--c-ztb-bg); }
 .zone-ztc { fill: var(--c-ztc-bg); }
@@ -295,6 +298,7 @@ body {
   fill: var(--ink);
 }
 .dot { stroke: var(--ink); stroke-width: 2; fill: white; }
+.dot-radio { fill: var(--c-radio); stroke: var(--c-radio); }
 .dot-zta { fill: var(--c-zta); stroke: var(--c-zta); }
 .dot-ztb { fill: var(--c-ztb); stroke: var(--c-ztb); }
 .dot-ztc { fill: var(--c-ztc); stroke: var(--c-ztc); }
@@ -417,6 +421,7 @@ body {
   margin-right: 8px;
   vertical-align: middle;
 }
+.legend .sw.radio { background: var(--c-radio); }
 .legend .sw.zta { background: var(--c-zta); }
 .legend .sw.ztb { background: var(--c-ztb); }
 .legend .sw.ztc { background: var(--c-ztc); }

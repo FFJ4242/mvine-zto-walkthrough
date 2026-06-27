@@ -15,7 +15,7 @@ async function playOverview() {
   const pulse2 = document.getElementById('pulse2');
 
   // reset
-  device.setAttribute('transform', 'translate(135,180)');
+  device.setAttribute('transform', 'translate(115,180)');
   device.style.transition = 'none';
   pulse.setAttribute('r', 0); pulse.style.opacity = 0;
   pulse2.setAttribute('r', 0); pulse2.style.opacity = 0;
@@ -23,10 +23,11 @@ async function playOverview() {
   device.style.transition = 'transform 1.4s cubic-bezier(.4,0,.2,1)';
 
   const stages = [
-    { x: 135, label: 'Stage 1 — Attestation', color: 'var(--c-zta)' },
-    { x: 340, label: 'Stage 2 — Bootstrap', color: 'var(--c-ztb)' },
-    { x: 545, label: 'Stage 3 — Secure comms', color: 'var(--c-ztc)' },
-    { x: 757, label: 'Stage 4 — Ongoing MoT', color: 'var(--c-ztd)' },
+    { x: 115, label: 'Stage 0 — Radio link establishing', color: 'var(--c-radio)' },
+    { x: 307, label: 'Stage 1 — Attestation (IDevID)',   color: 'var(--c-zta)'   },
+    { x: 507, label: 'Stage 2 — Channel lock-down',      color: 'var(--c-ztc)'   },
+    { x: 707, label: 'Stage 3 — Credential bootstrap',    color: 'var(--c-ztb)'   },
+    { x: 892, label: 'Stage 4 — Ongoing MoT',             color: 'var(--c-ztd)'   },
   ];
 
   for (let i = 0; i < stages.length; i++) {
