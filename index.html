@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BT ZTO — Mvine Commercialisation Overview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <div class="brand">
+      <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-label="Mvine">
+        <rect x="2" y="2" width="28" height="28" rx="6" stroke="currentColor" stroke-width="2"/>
+        <path d="M9 22 L9 10 L16 18 L23 10 L23 22" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none"/>
+      </svg>
+      <span>Mvine · BT ZTO</span>
+    </div>
+    <nav>
+      <a href="#overview">Overview</a>
+      <a href="#zta">ZTA</a>
+      <a href="#ztb">ZTB</a>
+      <a href="#ztc">ZTC</a>
+      <a href="#ztd">ZTD</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Board pack · 27 June 2026</p>
+    <h1>BT Zero Touch Onboarding<br><span class="accent">commercialisation overview</span></h1>
+    <p class="lede">An interactive walk-through of the four ZT* processes Mvine has rights to commercialise — attestation, bootstrapping, secure communications, and ongoing device management. Each animation maps directly to the patent inventions covered in the deep-dive briefs.</p>
+    <div class="hero-meta">
+      <div><span>Inventions covered</span><strong>8 of 15</strong></div>
+      <div><span>Bundles</span><strong>3</strong></div>
+      <div><span>Strongest jurisdiction reach</span><strong>CN · DE · ES · FR · GB · US</strong></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========= OVERVIEW ========= -->
+<section id="overview" class="stage">
+  <div class="wrap">
+    <p class="eyebrow">End-to-end</p>
+    <h2>The full ZTO sequence</h2>
+    <p class="sub">A new device powers up in the field. From first signal to ongoing health checks, it passes through four distinct security stages. Each stage corresponds to a cluster of BT patents.</p>
+
+    <div class="anim-card">
+      <div class="anim-toolbar">
+        <button class="play-btn" data-target="overview-svg">Play sequence</button>
+        <span class="anim-step" id="overview-step">Stage 0 — Device arrives</span>
+      </div>
+      <svg id="overview-svg" class="animation" viewBox="0 0 900 360" xmlns="http://www.w3.org/2000/svg">
+        <!-- background grid -->
+        <defs>
+          <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+            <path d="M30 0 L0 0 0 30" fill="none" stroke="rgba(0,0,0,.04)" stroke-width="1"/>
+          </pattern>
+        </defs>
+        <rect width="900" height="360" fill="url(#grid)"/>
+
+        <!-- four stage zones -->
+        <g class="zones">
+          <rect x="40"  y="40" width="190" height="280" rx="10" class="zone zone-zta"/>
+          <rect x="245" y="40" width="190" height="280" rx="10" class="zone zone-ztb"/>
+          <rect x="450" y="40" width="190" height="280" rx="10" class="zone zone-ztc"/>
+          <rect x="655" y="40" width="205" height="280" rx="10" class="zone zone-ztd"/>
+
+          <text x="135" y="65"  text-anchor="middle" class="zone-label">ZTA · Attestation</text>
+          <text x="340" y="65"  text-anchor="middle" class="zone-label">ZTB · Bootstrap</text>
+          <text x="545" y="65"  text-anchor="middle" class="zone-label">ZTC · Secure comms</text>
+          <text x="757" y="65"  text-anchor="middle" class="zone-label">ZTD · Ongoing MoT</text>
+        </g>
+
+        <!-- network backbone -->
+        <line x1="135" y1="260" x2="757" y2="260" class="backbone"/>
+
+        <!-- stationary endpoints (gateways/servers) -->
+        <g class="endpoint">
+          <circle cx="135" cy="260" r="14" class="dot dot-zta"/>
+          <circle cx="340" cy="260" r="14" class="dot dot-ztb"/>
+          <circle cx="545" cy="260" r="14" class="dot dot-ztc"/>
+          <circle cx="757" cy="260" r="14" class="dot dot-ztd"/>
+        </g>
+
+        <!-- moving device -->
+        <g id="overview-device" transform="translate(135,180)">
+          <rect x="-22" y="-22" width="44" height="44" rx="6" class="device"/>
+          <circle cx="0" cy="0" r="4" class="device-led"/>
+          <text x="0" y="-32" text-anchor="middle" class="device-label">IoT</text>
+        </g>
+
+        <!-- signal pulses (animated by JS) -->
+        <circle id="pulse" cx="135" cy="260" r="0" class="pulse"/>
+        <circle id="pulse2" cx="135" cy="260" r="0" class="pulse"/>
+
+        <!-- caption row -->
+        <text x="135" y="305" text-anchor="middle" class="cap" id="cap-zta">Prove identity</text>
+        <text x="340" y="305" text-anchor="middle" class="cap" id="cap-ztb">Receive credentials</text>
+        <text x="545" y="305" text-anchor="middle" class="cap" id="cap-ztc">Lock down comms</text>
+        <text x="757" y="305" text-anchor="middle" class="cap" id="cap-ztd">Periodic MoT</text>
+      </svg>
+    </div>
+
+    <div class="legend">
+      <span><i class="sw zta"></i> ZTA — patents #1, #2, #13</span>
+      <span><i class="sw ztb"></i> ZTB — patents #3, #8</span>
+      <span><i class="sw ztc"></i> ZTC — patents #4, #5, #9–#12</span>
+      <span><i class="sw ztd"></i> ZTD — patents #14, #15</span>
+    </div>
+  </div>
+</section>
+
+<!-- ========= ZTA ========= -->
+<section id="zta" class="stage stage-alt">
+  <div class="wrap two-col">
+    <div class="copy">
+      <p class="eyebrow eyebrow-zta">Stage 1 · ZTA</p>
+      <h2>Attestation</h2>
+      <p>The device proves cryptographically that it is a genuine, untampered piece of hardware <strong>before</strong> the network agrees to talk to it. The BT inventions here cover untrusted code distribution (#1), blockchain attestation (#2), and zero-knowledge proof of knowledge (#13).</p>
+      <ul class="bullets">
+        <li><strong>Hello signal</strong> — device powers up and broadcasts a claim of identity</li>
+        <li><strong>Challenge</strong> — verifier responds with a nonce</li>
+        <li><strong>Proof</strong> — device signs the nonce using a hardware-anchored key</li>
+        <li><strong>Verify</strong> — verifier checks against a trusted ledger / attestation server</li>
+      </ul>
+      <p class="note">Standardised equivalents: RATS (RFC 9334), 802.1AR DevID. BT differentiation: ledger-anchored attestation and the zero-knowledge variant.</p>
+    </div>
+
+    <div class="anim-card">
+      <div class="anim-toolbar">
+        <button class="play-btn" data-target="zta-svg">Play</button>
+        <span class="anim-step" id="zta-step">Step 1 — Hello</span>
+      </div>
+      <svg id="zta-svg" class="animation" viewBox="0 0 560 360" xmlns="http://www.w3.org/2000/svg">
+        <rect width="560" height="360" fill="url(#grid)"/>
+
+        <!-- device left, verifier right -->
+        <g transform="translate(80,180)">
+          <rect x="-30" y="-30" width="60" height="60" rx="8" class="device"/>
+          <circle cx="0" cy="0" r="5" class="device-led" id="zta-led"/>
+          <text x="0" y="-42" text-anchor="middle" class="device-label">Device</text>
+        </g>
+
+        <g transform="translate(480,180)">
+          <rect x="-40" y="-40" width="80" height="80" rx="6" class="verifier"/>
+          <text x="0" y="4" text-anchor="middle" class="verifier-label">Verifier</text>
+          <text x="0" y="-52" text-anchor="middle" class="device-label">Attestation Service</text>
+        </g>
+
+        <!-- ledger -->
+        <g transform="translate(470,310)">
+          <rect x="-65" y="-14" width="130" height="28" rx="4" class="ledger"/>
+          <text x="0" y="5" text-anchor="middle" class="ledger-label">Trusted ledger</text>
+        </g>
+
+        <!-- arrows / packets -->
+        <g id="zta-flow">
+          <!-- 1. hello packet -->
+          <rect class="pkt pkt-hello" x="80" y="100" width="60" height="20" rx="3"/>
+          <text class="pkt-text pkt-hello-t" x="110" y="114" text-anchor="middle">HELLO</text>
+
+          <!-- 2. nonce challenge -->
+          <rect class="pkt pkt-nonce" x="420" y="140" width="60" height="20" rx="3"/>
+          <text class="pkt-text pkt-nonce-t" x="450" y="154" text-anchor="middle">NONCE</text>
+
+          <!-- 3. signed proof -->
+          <rect class="pkt pkt-proof" x="80" y="220" width="70" height="20" rx="3"/>
+          <text class="pkt-text pkt-proof-t" x="115" y="234" text-anchor="middle">SIG(N)</text>
+
+          <!-- 4. ledger check -->
+          <rect class="pkt pkt-check" x="440" y="260" width="80" height="20" rx="3"/>
+          <text class="pkt-text pkt-check-t" x="480" y="274" text-anchor="middle">LEDGER ✓</text>
+        </g>
+
+        <!-- ok stamp -->
+        <g id="zta-ok" class="stamp">
+          <circle cx="280" cy="180" r="34" class="stamp-circle"/>
+          <text x="280" y="187" text-anchor="middle" class="stamp-text">OK</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ========= ZTB ========= -->
+<section id="ztb" class="stage">
+  <div class="wrap two-col reverse">
+    <div class="anim-card">
+      <div class="anim-toolbar">
+        <button class="play-btn" data-target="ztb-svg">Play</button>
+        <span class="anim-step" id="ztb-step">Step 1 — Request</span>
+      </div>
+      <svg id="ztb-svg" class="animation" viewBox="0 0 560 360" xmlns="http://www.w3.org/2000/svg">
+        <rect width="560" height="360" fill="url(#grid)"/>
+
+        <!-- device -->
+        <g transform="translate(80,180)">
+          <rect x="-30" y="-30" width="60" height="60" rx="8" class="device"/>
+          <circle cx="0" cy="0" r="5" class="device-led"/>
+          <text x="0" y="-42" text-anchor="middle" class="device-label">Attested device</text>
+        </g>
+
+        <!-- bootstrap server -->
+        <g transform="translate(470,140)">
+          <rect x="-70" y="-30" width="140" height="60" rx="6" class="verifier ztb-fill"/>
+          <text x="0" y="5" text-anchor="middle" class="verifier-label">Bootstrap server</text>
+        </g>
+
+        <!-- credential vault -->
+        <g transform="translate(470,260)">
+          <rect x="-70" y="-25" width="140" height="50" rx="6" class="ledger ztb-vault"/>
+          <text x="0" y="-2" text-anchor="middle" class="ledger-label">Credential vault</text>
+          <text x="0" y="14" text-anchor="middle" class="ledger-label" style="font-size:9px;opacity:.75;">cert · keys · config</text>
+        </g>
+
+        <line x1="470" y1="170" x2="470" y2="235" class="dashed" />
+
+        <g id="ztb-flow">
+          <!-- 1. request -->
+          <rect class="pkt pkt-req" x="80" y="120" width="80" height="20" rx="3"/>
+          <text class="pkt-text pkt-req-t" x="120" y="134" text-anchor="middle">REQUEST</text>
+
+          <!-- 2. bundle delivery -->
+          <g class="pkt-bundle">
+            <rect x="410" y="200" width="100" height="28" rx="3" class="pkt pkt-bun"/>
+            <text x="460" y="212" text-anchor="middle" class="pkt-text pkt-bun-t">CERT</text>
+            <text x="460" y="222" text-anchor="middle" class="pkt-text pkt-bun-t" style="font-size:8px;">+ keys + cfg</text>
+          </g>
+
+          <!-- 3. ack -->
+          <rect class="pkt pkt-ack" x="80" y="240" width="60" height="20" rx="3"/>
+          <text class="pkt-text pkt-ack-t" x="110" y="254" text-anchor="middle">ACK</text>
+        </g>
+
+        <!-- key icon settling on device -->
+        <g id="ztb-key" transform="translate(80,260)" class="key-installed">
+          <circle cx="0" cy="0" r="8" class="key-bow"/>
+          <rect x="6" y="-2" width="14" height="4" class="key-shaft"/>
+          <rect x="14" y="-4" width="3" height="4" class="key-shaft"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="copy">
+      <p class="eyebrow eyebrow-ztb">Stage 2 · ZTB</p>
+      <h2>Bootstrapping</h2>
+      <p>Now that the device is trusted, the network delivers its operating identity — certificate, private key, configuration. The BT inventions cover sensor reporting via Home Hub (#3) and zero-touch credentials (#8).</p>
+      <ul class="bullets">
+        <li><strong>Request</strong> — the attested device asks for its credentials</li>
+        <li><strong>Deliver</strong> — the bootstrap server releases a sealed bundle from the vault</li>
+        <li><strong>Install</strong> — the device installs the cert and keys into its secure element</li>
+        <li><strong>Acknowledge</strong> — the server records successful provisioning</li>
+      </ul>
+      <p class="note">Standardised equivalents: BRSKI (RFC 8995), FIDO Device Onboard. Mvine angle: integrate this stage into Mvine's existing federated identity stack.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========= ZTC ========= -->
+<section id="ztc" class="stage stage-alt">
+  <div class="wrap two-col">
+    <div class="copy">
+      <p class="eyebrow eyebrow-ztc">Stage 3 · ZTC</p>
+      <h2>Secure communications — lock-down</h2>
+      <p>This is where the BT portfolio is strongest. Two distinct techniques are claimed, both for dense fleets of headless devices where standard 802.11 association is too expensive in power and time.</p>
+      <ul class="bullets">
+        <li><strong>CDMA-for-sensors</strong> (#4, #5) — codes are allocated to each sensor; commands are convolved and broadcast on a shared channel; only the addressed sensor demodulates its own message</li>
+        <li><strong>SSID-encoded control</strong> (#9–#12) — per-device commands are multiplexed into the SSID broadcast itself; unassociated devices read their own slot</li>
+      </ul>
+      <p class="note">Standardised equivalents: Wi-Fi Easy Connect / DPP, LoRa CSS, NB-IoT — none teach multi-device multiplexed control to unassociated devices. This is the cash-engine bundle (Brief 2).</p>
+    </div>
+
+    <div class="anim-card">
+      <div class="anim-toolbar">
+        <button class="play-btn" data-target="ztc-svg">Play</button>
+        <span class="anim-step" id="ztc-step">Idle</span>
+      </div>
+      <svg id="ztc-svg" class="animation" viewBox="0 0 560 360" xmlns="http://www.w3.org/2000/svg">
+        <rect width="560" height="360" fill="url(#grid)"/>
+
+        <!-- WAP -->
+        <g transform="translate(280,70)">
+          <rect x="-50" y="-26" width="100" height="52" rx="6" class="verifier ztc-fill"/>
+          <text x="0" y="-2" text-anchor="middle" class="verifier-label">WAP</text>
+          <text x="0" y="14" text-anchor="middle" class="verifier-label" style="font-size:10px;opacity:.8;">SSID broadcast</text>
+
+          <!-- antenna -->
+          <path d="M0,-26 L0,-46" stroke="currentColor" stroke-width="2"/>
+          <circle cx="0" cy="-50" r="4" fill="currentColor"/>
+        </g>
+
+        <!-- SSID broadcast as a string above devices -->
+        <g id="ztc-ssid" transform="translate(280,160)">
+          <rect x="-180" y="-18" width="360" height="36" rx="4" class="ssid-bar"/>
+          <text x="0" y="6" text-anchor="middle" class="ssid-text">BT-IOT-<tspan id="ssid-slot-a" class="slot slot-a">a3</tspan><tspan id="ssid-slot-b" class="slot slot-b">7f</tspan><tspan id="ssid-slot-c" class="slot slot-c">e1</tspan><tspan id="ssid-slot-d" class="slot slot-d">c2</tspan></text>
+        </g>
+
+        <!-- 4 sensors -->
+        <g class="sensors">
+          <g transform="translate(110,290)" data-slot="a">
+            <rect x="-22" y="-22" width="44" height="44" rx="6" class="device device-sensor"/>
+            <text x="0" y="38" text-anchor="middle" class="device-label">S1</text>
+            <text x="0" y="4" text-anchor="middle" class="sensor-slot">a3</text>
+          </g>
+          <g transform="translate(220,290)" data-slot="b">
+            <rect x="-22" y="-22" width="44" height="44" rx="6" class="device device-sensor"/>
+            <text x="0" y="38" text-anchor="middle" class="device-label">S2</text>
+            <text x="0" y="4" text-anchor="middle" class="sensor-slot">7f</text>
+          </g>
+          <g transform="translate(340,290)" data-slot="c">
+            <rect x="-22" y="-22" width="44" height="44" rx="6" class="device device-sensor"/>
+            <text x="0" y="38" text-anchor="middle" class="device-label">S3</text>
+            <text x="0" y="4" text-anchor="middle" class="sensor-slot">e1</text>
+          </g>
+          <g transform="translate(450,290)" data-slot="d">
+            <rect x="-22" y="-22" width="44" height="44" rx="6" class="device device-sensor"/>
+            <text x="0" y="38" text-anchor="middle" class="device-label">S4</text>
+            <text x="0" y="4" text-anchor="middle" class="sensor-slot">c2</text>
+          </g>
+        </g>
+
+        <!-- broadcast wave -->
+        <circle id="ztc-wave" cx="280" cy="70" r="0" class="wave"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ========= ZTD ========= -->
+<section id="ztd" class="stage">
+  <div class="wrap two-col reverse">
+    <div class="anim-card">
+      <div class="anim-toolbar">
+        <button class="play-btn" data-target="ztd-svg">Play</button>
+        <span class="anim-step" id="ztd-step">Cycle 0</span>
+      </div>
+      <svg id="ztd-svg" class="animation" viewBox="0 0 560 360" xmlns="http://www.w3.org/2000/svg">
+        <rect width="560" height="360" fill="url(#grid)"/>
+
+        <!-- device -->
+        <g transform="translate(110,180)">
+          <rect x="-30" y="-30" width="60" height="60" rx="8" class="device"/>
+          <circle cx="0" cy="0" r="5" class="device-led"/>
+          <text x="0" y="-42" text-anchor="middle" class="device-label">Device</text>
+        </g>
+
+        <!-- MoT authority -->
+        <g transform="translate(450,180)">
+          <rect x="-50" y="-30" width="100" height="60" rx="6" class="verifier ztd-fill"/>
+          <text x="0" y="-2" text-anchor="middle" class="verifier-label">MoT authority</text>
+          <text x="0" y="14" text-anchor="middle" class="verifier-label" style="font-size:10px;opacity:.8;">compliance rules</text>
+        </g>
+
+        <!-- ticket arc -->
+        <g id="ztd-ticket" transform="translate(280,100)">
+          <rect x="-50" y="-18" width="100" height="36" rx="4" class="ticket"/>
+          <text x="0" y="0" text-anchor="middle" class="ticket-text">TICKET</text>
+          <text x="0" y="13" text-anchor="middle" class="ticket-text" id="ticket-cycle" style="font-size:10px;opacity:.8;">cycle #1</text>
+        </g>
+
+        <!-- mutation history -->
+        <g id="ztd-history" transform="translate(280,290)">
+          <text x="0" y="0" text-anchor="middle" class="device-label">Mutation history</text>
+          <g id="history-row" transform="translate(0,20)">
+            <!-- filled by JS -->
+          </g>
+        </g>
+
+        <!-- check arc paths -->
+        <path id="path-out" d="M140,160 Q 280,40 420,160" class="dashed flow-path"/>
+        <path id="path-back" d="M420,200 Q 280,320 140,200" class="dashed flow-path"/>
+      </svg>
+    </div>
+
+    <div class="copy">
+      <p class="eyebrow eyebrow-ztd">Stage 4 · ZTD</p>
+      <h2>Ongoing MoT — the device-health check</h2>
+      <p>The device is in the field. Every cycle, the MoT authority issues a fresh ticket; if the device passes the health check, the next cycle's ticket is generated with a mutation derived from the last one. Lose a cycle, lose the trust chain. The BT inventions are #14 (IoT MoT) and #15 (mutating ticket generation).</p>
+      <ul class="bullets">
+        <li><strong>Ticket issue</strong> — server creates a periodic ticket carrying a parameter + compliance rule</li>
+        <li><strong>Check</strong> — device performs the check and signs back</li>
+        <li><strong>Mutate</strong> — next cycle's ticket is generated from the last (replay-resistant)</li>
+        <li><strong>Audit</strong> — failure breaks the mutation chain; non-compliance is detectable</li>
+      </ul>
+      <p class="note">Standardised equivalents: Kerberos tickets (RFC 4120), RATS, MS-DHA. Mvine angle: best product fit — MoT-as-a-Service inside Mvine's existing zero-trust stack (Brief 3).</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========= FOOTER ========= -->
+<section class="closer">
+  <div class="wrap">
+    <h3>How this maps to the three commercialisation briefs</h3>
+    <div class="brief-grid">
+      <div class="brief-card">
+        <p class="eyebrow eyebrow-ztc">Brief 1</p>
+        <h4>Wireless-control (SSID-encoded)</h4>
+        <p>Patents #9 #10 #11 #12. Anchor grants US 12,309,671 and US 12,317,173. Tier 1 — narrower than schedule implies.</p>
+      </div>
+      <div class="brief-card highlight">
+        <p class="eyebrow eyebrow-ztc">Brief 2 · cash engine</p>
+        <h4>CDMA-for-sensors</h4>
+        <p>Patents #4 #5. Anchor grants US 10,841,034 and US 10,892,843. Tier 1 — strongest of the three. Full multi-jurisdiction reach.</p>
+      </div>
+      <div class="brief-card">
+        <p class="eyebrow eyebrow-ztd">Brief 3 · product moat</p>
+        <h4>IoT MoT ticketing</h4>
+        <p>Patents #14 #15. GB 2628570 granted; #15 PCT window has closed. Best product fit for Mvine's existing stack.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Mvine · BT ZTO commercialisation review</span>
+    <span>June 2026</span>
+  </div>
+</footer>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
